@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Eclipse сервер | Статистика игроков</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            font-family: 'Segoe UI', 'Inter', 'Roboto', system-ui, -apple-system, 'Poppins', sans-serif;
+            color: #eef2ff;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #D9E2FF, #9B7EFF, #5D3FD3);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .hero p {
+            color: #8e9ac3;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed #2a3456;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        .card-table {
+            background: rgba(18, 25, 45, 0.65);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 1.5rem 1rem 1.8rem 1rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(93, 63, 211, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+        .card-table:hover {
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.7);
+            border-color: rgba(155, 126, 255, 0.5);
+        }
+
+        .interactive-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            padding-left: 0.8rem;
+            border-left: 6px solid #9B7EFF;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .interactive-title span {
+            background: #1e2a4a;
+            font-size: 0.9rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 400;
+            color: #b9c8ff;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            border-radius: 1.2rem;
+            overflow: hidden;
+        }
+        .stats-table th {
+            text-align: left;
+            padding: 1rem 0.8rem;
+            background: rgba(10, 18, 32, 0.8);
+            font-weight: 600;
+            color: #cddcff;
+            border-bottom: 1px solid #2a3a60;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .stats-table td {
+            padding: 0.9rem 0.8rem;
+            border-bottom: 1px solid rgba(42, 58, 96, 0.5);
+            font-weight: 500;
+            color: #f0f3fc;
+        }
+        .stats-table tr:hover td {
+            background-color: rgba(155, 126, 255, 0.1);
+        }
+
+        .player-link {
+            color: #c7b9ff;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px dashed rgba(155, 126, 255, 0.5);
+        }
+        .player-link:hover {
+            color: white;
+            border-bottom-color: #b77eff;
+            text-shadow: 0 0 4px #9B7EFF;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #6a74a4;
+            border-top: 1px solid #202a44;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 1rem;
+            }
+            .stats-table th, .stats-table td {
+                padding: 0.6rem 0.4rem;
+                font-size: 0.75rem;
+            }
+            .interactive-title {
+                font-size: 1.4rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .card-table {
+            animation: fadeUp 0.5s ease-out;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1>⚔️ ECLIPSE СЕРВЕР ⚔️</h1>
+        <p>Испытания • Победы • Репутация</p>
+    </div>
+
+    <!-- ИНТЕРАКТИВ 1 -->
+    <div class="card-table">
+        <div class="interactive-title">
+            📊 ИНТЕРАКТИВ 1 
+            <span>первый сезон испытаний</span>
+        </div>
+        <table class="stats-table">
+            <thead>
+                <tr>
+                    <th>Игрок</th>
+                    <th>Побед в испытаниях/в интерактивах</th>
+                    <th>Смертей в общем</th>
+                    <th>Убийств в играх</th>
+                    <th>Денег выиграно</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="player-link" data-player="julia">Юля</td><td>1/0</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="artemk">Артем К.</td><td>3/0</td><td>1</td><td>1</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="artemn">Артем Н.</td><td>5/1</td><td>0</td><td>2</td><td>500</td></tr>
+                <tr><td class="player-link" data-player="dandar">Дандар</td><td>4/0</td><td>1</td><td>1</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="pasha">Паша</td><td>0/0</td><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="vadim">Вадим</td><td>0/0</td><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="polina">Полина</td><td>2/0</td><td>1</td><td>0</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ИНТЕРАКТИВ 2 -->
+    <div class="card-table">
+        <div class="interactive-title">
+            🌊 ИНТЕРАКТИВ 2 
+            <span>второй сезон — битва за выживание</span>
+        </div>
+        <table class="stats-table">
+            <thead>
+                <tr>
+                    <th>Игрок</th>
+                    <th>Побед в испытаниях/в интерактивах</th>
+                    <th>Смертей в общем</th>
+                    <th>Убийств в играх</th>
+                    <th>Денег выиграно</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="player-link" data-player="artemk">Артем К.</td><td>5/0</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="artemn">Артем Н.</td><td>3/0</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="dandar">Дандар</td><td>0/0</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="pasha">Паша</td><td>3/0</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="polina">Полина</td><td>4/0</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="vadim">Вадим</td><td>1/0</td><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td class="player-link" data-player="julia">Юля</td><td>0/0</td><td>0</td><td>0</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer-note">
+        ✨ Нажми на имя любого игрока, чтобы открыть персональную страницу с детальным досье ✨
+    </div>
+</div>
+
+<script>
+    // База данных игроков с добавленными полями для фото
+    // 👇👇👇 ЗДЕСЬ УКАЖИТЕ ПУТИ К ВАШИМ ФОТОГРАФИЯМ 👇👇👇
+    const playersData = {
+        julia: {
+            name: "Юлия Билданова",
+            photoPath: "Julia.jpg",  // 🔵 ЗАМЕНИТЕ на путь к фото Юли
+            fullDesc: "Юлия Билданова — имеет низкие навыки игры в Майнкрафт, к сожалению не участвовала во втором интерактиве. В первом интерактиве умерла на втором испытании. Несмотря на скромные результаты, остаётся важным участником команды.",
+            details: {
+                skill: "Низкие навыки игры",
+                interactive1: "Участвовала, умерла на 2-м испытании",
+                interactive2: "Не участвовала",
+                kills: 0,
+                deaths: 1,
+                money: 0,
+                reputation: "Спокойная, но неопытная"
+            },
+            quote: "«В следующий раз обязательно дойду дальше!»"
+        },
+        artemk: {
+            name: "Колодин Артем",
+            photoPath: "Kolodin.jpg",  // 🔵 ЗАМЕНИТЕ на путь к фото Артема К.
+            fullDesc: "Колодин Артем — довольно опытный игрок в Майнкрафт, прошёл множество испытаний в первом интерактиве. Единственный, кто совершил убийство в первом испытании, но стал жертвой командного предательства в испытании с прятками. Хладнокровный и тактический боец.",
+            details: {
+                skill: "Опытный, тактик",
+                interactive1: "Финалист, 1 убийство, предательство",
+                interactive2: "Участвовал, показал стабильность",
+                kills: 1,
+                deaths: 1,
+                money: 0,
+                reputation: "Сильный игрок, но предан командой"
+            },
+            quote: "«Доверие — это ресурс, который легко потерять.»"
+        },
+        artemn: {
+            name: "Некрасов Артем",
+            photoPath: "Nekrasov.jpg",  // 🔵 ЗАМЕНИТЕ на путь к фото Артема Н.
+            fullDesc: "Некрасов Артем — опытный игрок, победитель первого интерактива. Обладает плохой репутацией из-за предательских убийств, но его навыки не вызывают сомнений. Во втором интерактиве также показал отличные результаты.",
+            details: {
+                skill: "Высокий уровень, склонность к предательству",
+                interactive1: "Победитель, 2 убийства, 500 денег выиграно",
+                interactive2: "Участвовал, 3 победы в испытаниях",
+                kills: 2,
+                deaths: 0,
+                money: 500,
+                reputation: "Противоречивый гений"
+            },
+            quote: "«Победа любой ценой — вот моё кредо.»"
+        },
+        dandar: {
+            name: "Мункожаргалов Дандар",
+            photoPath: "Dandar.jpg",  // 🔵 ЗАМЕНИТЕ на путь к фото Дандара
+            fullDesc: "Мункожаргалов Дандар — довольно опытный игрок в Майнкрафт, дошёл до финального испытания в первом интерактиве. Убил другого опытного игрока, но был предательски убит своим другом на отдыхе. Харизматичный и решительный.",
+            details: {
+                skill: "Опытный, стратег",
+                interactive1: "Финал, 1 убийство, предательство на отдыхе",
+                interactive2: "Участвовал, но смерть на старте",
+                kills: 1,
+                deaths: 1,
+                money: 0,
+                reputation: "Уважаемый, но предан"
+            },
+            quote: "«Друзья и враги порой меняются местами.»"
+        },
+        pasha: {
+            name: "Миронов Павел",
+            photoPath: "Pasha.jpg",  // 🔵 ЗАМЕНИТЕ на путь к фото Паши
+            fullDesc: "Миронов Павел — имеет средние навыки игры в Майнкрафте, но это не помешало ему очень далеко зайти во втором интерактиве. Паша молод и амбициозен, но в силу юного возраста волен совершать глупые ошибки. Будущая звезда.",
+            details: {
+                skill: "Средние навыки, амбициозный",
+                interactive1: "Не показал результатов, 0/0",
+                interactive2: "Успешный забег, 3 победы в испытаниях",
+                kills: 0,
+                deaths: 1,
+                money: 0,
+                reputation: "Молодой талант"
+            },
+            quote: "«Ошибки — это опыт, я стану сильнее!»"
+        },
+        polina: {
+            name: "Хажеева Полина",
+            photoPath: "Polina.jpg",  // 🔵 ЗАМЕНИТЕ на путь к фото Полины
+            fullDesc: "Хажеева Полина — имеет низкие навыки игры в Майнкрафте, умерла первой в первом интерактиве, но это не помешало ей чуть ли не победить во втором интерактиве. Не хватило навыков плавания, чтобы дойти до финального испытания. Настоящий боец.",
+            details: {
+                skill: "Низкие навыки, но огромная воля",
+                interactive1: "Первая смерть",
+                interactive2: "Почти победительница, 4 победы",
+                kills: 0,
+                deaths: 1,
+                money: 0,
+                reputation: "Несгибаемая"
+            },
+            quote: "«Я не сдаюсь, даже если тону в воде.»"
+        },
+        vadim: {
+            name: "Подкаменный Вадим",
+            photoPath: "photos/vadim.jpg",  // 🔵 ЗАМЕНИТЕ на путь к фото Вадима
+            fullDesc: "Подкаменный Вадим — имеет низкие навыки игры в Майнкрафте, умер на втором испытании во втором интерактиве. К сожалению, не участвовал в первом интерактиве. Но его участие во втором сезоне запомнилось смелостью.",
+            details: {
+                skill: "Начальный уровень",
+                interactive1: "Не участвовал",
+                interactive2: "Участвовал, смерть на 2-м испытании",
+                kills: 0,
+                deaths: 1,
+                money: 0,
+                reputation: "Новичок с потенциалом"
+            },
+            quote: "«Только вперёд, даже если страшно.»"
+        }
+    };
+
+    // Функция для создания отдельной страницы с фото
+    function openPlayerPage(playerId) {
+        const player = playersData[playerId];
+        if (!player) return;
+
+        const newWindow = window.open('', '_blank');
+        if (!newWindow) {
+            alert("Пожалуйста, разрешите всплывающие окна для просмотра досье.");
+            return;
+        }
+
+        // Генерируем HTML с фото - теперь фото будет отображаться из указанного пути
+        const photoHtml = `
+            <div class="photo-container" id="player-photo-area">
+                <img src="${player.photoPath}" 
+                     alt="${player.name}" 
+                     style="width: 100%; border-radius: 20px; object-fit: cover; max-height: 450px; display: block;"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'photo-placeholder\\'><div class=\\'photo-label\\'>📸 ФОТО НЕ ЗАГРУЖЕНО</div><div class=\\'photo-note\\'>Проверьте путь: ${player.photoPath}</div></div>';">
+            </div>
+        `;
+        
+        const statsBlock = `
+            <div class="profile-grid">
+                <div class="info-card">
+                    <h3>📋 ДОСЬЕ</h3>
+                    <p><strong>🎮 Имя:</strong> ${player.name}</p>
+                    <p><strong>⚡ Уровень навыков:</strong> ${player.details.skill}</p>
+                    <p><strong>🏆 Интерактив 1:</strong> ${player.details.interactive1}</p>
+                    <p><strong>🌊 Интерактив 2:</strong> ${player.details.interactive2}</p>
+                    <p><strong>💀 Всего смертей:</strong> ${player.details.deaths}</p>
+                    <p><strong>🗡️ Убийств:</strong> ${player.details.kills}</p>
+                    <p><strong>💰 Выиграно денег:</strong> ${player.details.money}</p>
+                    <p><strong>🌟 Репутация:</strong> ${player.details.reputation}</p>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">${player.quote}</p>
+                    <p class="quote-author">— ${player.name.split(' ')[0]}</p>
+                </div>
+            </div>
+            <div class="full-bio">
+                <h3>📖 Полная история</h3>
+                <p>${player.fullDesc}</p>
+            </div>
+        `;
+
+        const style = `
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+                body {
+                    background: linear-gradient(125deg, #0B1120, #111827);
+                    font-family: 'Inter', 'Segoe UI', system-ui;
+                    color: #eef2ff;
+                    padding: 2rem 1.5rem;
+                    min-height: 100vh;
+                }
+                .profile-container {
+                    max-width: 1000px;
+                    margin: 0 auto;
+                    background: rgba(20, 28, 45, 0.7);
+                    backdrop-filter: blur(8px);
+                    border-radius: 2.5rem;
+                    padding: 2rem;
+                    border: 1px solid rgba(155, 126, 255, 0.4);
+                    box-shadow: 0 25px 45px -12px black;
+                }
+                .back-link {
+                    display: inline-block;
+                    margin-bottom: 1.5rem;
+                    color: #b9c8ff;
+                    text-decoration: none;
+                    font-weight: 500;
+                    background: #1f2a46;
+                    padding: 0.4rem 1.2rem;
+                    border-radius: 30px;
+                    transition: 0.2s;
+                }
+                .back-link:hover {
+                    background: #2f3b60;
+                    color: white;
+                }
+                h1 {
+                    font-size: 2.3rem;
+                    font-weight: 800;
+                    background: linear-gradient(120deg, #E0D7FF, #AD8AFF);
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    color: transparent;
+                    margin-bottom: 1rem;
+                }
+                .photo-container {
+                    margin: 1.5rem 0 2rem 0;
+                    background: #0f1422;
+                    border-radius: 1.8rem;
+                    padding: 1rem;
+                    text-align: center;
+                    border: 1px dashed #6f52cc;
+                }
+                .photo-placeholder {
+                    background: #1a1f32;
+                    min-height: 200px;
+                    border-radius: 1.2rem;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.8rem;
+                    color: #8e9bcb;
+                    font-size: 0.9rem;
+                }
+                .photo-label {
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                    background: #2a2f4e;
+                    padding: 0.2rem 1rem;
+                    border-radius: 30px;
+                }
+                .photo-note {
+                    font-family: monospace;
+                    background: #00000033;
+                    padding: 0.2rem 0.8rem;
+                    border-radius: 20px;
+                }
+                .profile-grid {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 1.5rem;
+                    margin: 1.8rem 0;
+                }
+                .info-card, .quote-card {
+                    flex: 1;
+                    background: rgba(0, 0, 0, 0.4);
+                    border-radius: 1.5rem;
+                    padding: 1.4rem;
+                    backdrop-filter: blur(2px);
+                    border: 1px solid #2b3555;
+                }
+                .info-card h3, .full-bio h3 {
+                    margin-bottom: 1rem;
+                    font-size: 1.3rem;
+                    border-left: 4px solid #9B7EFF;
+                    padding-left: 0.8rem;
+                }
+                .info-card p {
+                    margin: 0.7rem 0;
+                    line-height: 1.4;
+                    border-bottom: 1px dashed #2f3a60;
+                    padding-bottom: 0.4rem;
+                }
+                .quote-text {
+                    font-size: 1.2rem;
+                    font-style: italic;
+                    color: #cfd9ff;
+                    margin-bottom: 0.5rem;
+                }
+                .quote-text::before { content: "«"; }
+                .quote-text::after { content: "»"; }
+                .quote-author {
+                    text-align: right;
+                    font-weight: 500;
+                    color: #a888ff;
+                }
+                .full-bio {
+                    background: rgba(0, 0, 0, 0.3);
+                    border-radius: 1.5rem;
+                    padding: 1.4rem;
+                    margin-top: 0.5rem;
+                    line-height: 1.5;
+                }
+                @media (max-width: 700px) {
+                    .profile-container { padding: 1.2rem; }
+                    h1 { font-size: 1.8rem; }
+                    .profile-grid { flex-direction: column; }
+                }
+                .footer-note-profile {
+                    text-align: center;
+                    margin-top: 2rem;
+                    font-size: 0.75rem;
+                    color: #6c79a5;
+                }
+            </style>
+        `;
+        
+        const fullHTML = `<!DOCTYPE html>
+        <html lang="ru">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>${player.name} — досье Eclipse</title>
+            ${style}
+        </head>
+        <body>
+            <div class="profile-container">
+                <a href="#" class="back-link" onclick="window.close(); return false;">← Закрыть страницу / вернуться</a>
+                <h1>⚡ ${player.name} ⚡</h1>
+                ${photoHtml}
+                ${statsBlock}
+                <div class="footer-note-profile">
+                    📸 Фото загружено из: ${player.photoPath}<br>
+                    Данные предоставлены сервером Eclipse • Репутация и достижения
+                </div>
+            </div>
+        </body>
+        </html>`;
+        
+        newWindow.document.write(fullHTML);
+        newWindow.document.close();
+    }
+
+    // Навешиваем обработчики на все элементы с классом player-link
+    document.querySelectorAll('.player-link').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const playerKey = el.getAttribute('data-player');
+            if (playerKey && playersData[playerKey]) {
+                openPlayerPage(playerKey);
+            } else {
+                alert("Информация об игроке временно недоступна");
+            }
+        });
+    });
+
+    console.log("Сайт Eclipse сервер готов. Нажмите на имя в таблице для детального профиля.");
+</script>
+</body>
+</html>
